@@ -184,16 +184,12 @@ window.addEventListener("resize", updateTestimonials);
 
 const companyCarousel = document.querySelector("[data-company-carousel]");
 const companySlides = [...companyCarousel.querySelectorAll("[data-company-slide]")];
-const companyDots = [...companyCarousel.querySelectorAll("[data-company-dot]")];
 let companySlideIndex = 0;
 
 function showCompanySlide(index) {
   companySlideIndex = (index + companySlides.length) % companySlides.length;
   companySlides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== companySlideIndex;
-  });
-  companyDots.forEach((dot, dotIndex) => {
-    dot.setAttribute("aria-current", String(dotIndex === companySlideIndex));
   });
 }
 
@@ -202,9 +198,4 @@ companyCarousel.querySelector("[data-company-previous]").addEventListener("click
 });
 companyCarousel.querySelector("[data-company-next]").addEventListener("click", () => {
   showCompanySlide(companySlideIndex + 1);
-});
-companyDots.forEach((dot) => {
-  dot.addEventListener("click", () => {
-    showCompanySlide(Number(dot.dataset.companyDot));
-  });
 });
